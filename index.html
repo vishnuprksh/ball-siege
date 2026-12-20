@@ -457,7 +457,7 @@
     var win = g.phase === 'win';
     card.className = 'card ' + (win ? 'win' : 'lose');
     card.innerHTML =
-      '<h2>' + (win ? 'Wave cleared' : 'King destroyed') + '</h2>' +
+      '<h2>' + (win ? 'Wave cleared' : (g.loseReason === 'cannons' ? 'Defence over' : 'King destroyed')) + '</h2>' +
       '<p>' + (win ? 'All ' + g.totalBalls + ' balls down in ' + Math.round(g.time) + 's. King at ' + Math.max(0, Math.round(g.king.hp)) + ' HP.' :
         (g.loseReason === 'cannons'
           ? 'Your last cannon went down with ' + (g.totalBalls - g.killed) + ' balls still rolling. ' + g.killed + ' of ' + g.totalBalls + ' destroyed.'
